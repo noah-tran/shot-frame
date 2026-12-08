@@ -15,15 +15,24 @@ Single source of truth for all coding agents (Claude, Codex, Antigravity, Grok).
 
 ## Project facts
 
-Fill these in once [docs/TRD.md](docs/TRD.md) is approved:
-
 - **Project name:** Shot Frame
 - **Project slug:** shot-frame
-- **Stack:** {{STACK}}
-- **Install command:** `{{INSTALL_CMD}}`
-- **Dev command:** `{{DEV_CMD}}`
-- **Test command:** `{{TEST_CMD}}`
-- **Build command:** `{{BUILD_CMD}}`
+- **Stack:** TypeScript, Obsidian API (`minAppVersion: 1.6.0`, `isDesktopOnly: false`), HTML5 Canvas 2D (zero runtime dependencies), esbuild, Vitest, ESLint + `eslint-plugin-obsidianmd`
+- **Install command:** `npm.cmd install` (use `npm.cmd` on Windows PowerShell)
+- **Dev command:** `npm.cmd run dev`
+- **Test command:** `npm.cmd run test`
+- **Typecheck command:** `npm.cmd run typecheck`
+- **Lint command:** `npm.cmd run lint`
+- **Build command:** `npm.cmd run build`
+
+## Obsidian plugin constraints
+
+- Zero network calls in MVP.
+- Zero `innerHTML` usage; use Obsidian DOM helpers (`createDiv`, `createEl`, `setText`, `Setting`).
+- Use Vault API (`readBinary`, `createFolder`, `createBinary`, `normalizePath`) rather than raw adapter calls where possible.
+- Sentence case in all UI text, commands, settings, and notices.
+- Zero default hotkeys.
+- Theme via Obsidian CSS variables.
 
 <!-- model-routing:start -->
 ## Model routing (Claude Code only)

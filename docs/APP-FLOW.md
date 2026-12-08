@@ -1,62 +1,61 @@
-Status: Draft | In review | Approved
-Owner: {{OWNER}}
-Approved by / date: {{APPROVED_BY_DATE}}
-Last updated: {{LAST_UPDATED}}
+Status: Approved
+Owner: noah-tran
+Approved by / date: noah-tran / 2026-12-08
+Last updated: 2026-12-08
 
-# Application Flow — Shot Frame
+# Application Flow (APP-FLOW) — Shot Frame
 
-## 1. Purpose
+## 1. High-Level User Flow
 
-This document defines the **information architecture, user journeys, screen inventory, and UI states** (empty, loading, error). It is written in **Stage 2** after [PRD.md](PRD.md) is `Approved`, and must be marked `Approved` before writing [TRD.md](TRD.md).
+```mermaid
+flowchart TD
+    User(["User in Obsidian"]) --> FileMenu["File Explorer: Right-click image -> Beautify image"]
+    User --> EditorMenu["Editor: Right-click image embed or selection"]
+    User --> CmdPalette["Command Palette"]
 
-## 2. Template
+    CmdPalette -->|"Beautify image at cursor"| CheckEmbed{"Embed at cursor?"}
+    CheckEmbed -->|"Yes"| LoadVaultImg["Load image binary via Vault API"]
+    CheckEmbed -->|"No"| NoticeNoEmbed["Notice: Place cursor on an image embed"]
 
-### 2.1 Information architecture
-{{INFORMATION_ARCHITECTURE}}
+    CmdPalette -->|"Create styled card from selection"| CheckSel{"Selection non-empty?"}
+    CheckSel -->|"Yes"| ParseSel["Parse fenced code vs quote"]
+    CheckSel -->|"No"| NoticeNoSel["Notice: Select a code block or text first"]
 
-### 2.2 Core user flows
-1. **{{FLOW_1_NAME}}:** {{FLOW_1_STEPS}}
-2. **{{FLOW_2_NAME}}:** {{FLOW_2_STEPS}}
+    CmdPalette -->|"Beautify image from clipboard"| ReadClip["Try Clipboard.read()"]
+    ReadClip -->|"Image found"| StudioModal
+    ReadClip -->|"Empty / Unsupported"| PasteFallback["Open Studio Modal with Paste/Drop Zone"]
 
-### 2.3 Screen list
+    FileMenu --> LoadVaultImg
+    EditorMenu -->|"On image embed"| LoadVaultImg
+    EditorMenu -->|"On text selection"| ParseSel
 
-| Screen | Route / Entry | Primary action | Key data shown |
-|---|---|---|---|
-| {{SCREEN_1}} | {{ROUTE_1}} | {{ACTION_1}} | {{DATA_1}} |
+    LoadVaultImg --> StudioModal["Shot Frame Studio Modal (Live Canvas 2D)"]
+    ParseSel --> StudioModal
+    PasteFallback -->|"User pastes image"| StudioModal
 
-### 2.4 State matrix (empty / loading / error)
+    StudioModal -->|"Copy PNG"| ClipboardWrite{"ClipboardItem supported?"}
+    ClipboardWrite -->|"Yes"| NoticeCopied["Notice: Copied PNG to clipboard"]
+    ClipboardWrite -->|"No (mobile WebView)"| NoticeFallback["Notice: Clipboard unsupported; save to vault instead"]
 
-| Screen | Empty state | Loading state | Error state |
-|---|---|---|---|
-| {{SCREEN_1}} | {{EMPTY_1}} | {{LOADING_1}} | {{ERROR_1}} |
+    StudioModal -->|"Save to vault"| SaveVault["Save unique PNG via Vault API"]
+    SaveVault --> SaveBehavior{"Editor context & setting?"}
+    SaveBehavior -->|"save-only"| NoticeSaved["Notice: Saved path"]
+    SaveBehavior -->|"insert-after"| InsertLink["Insert ![[...]] after cursor/embed"]
+    SaveBehavior -->|"replace-embed"| ReplaceLink["Replace original embed with framed link"]
+```
 
-## 3. How to fill it
+## 2. Screen & Modal Inventory
 
-- **2.1 Information architecture:** Sketch the top-level navigation structure (tabs, sidebar, routes) as a simple tree or list.
-- **2.2 Core user flows:** Write step-by-step happy paths for every v1 scope item in `PRD.md`.
-- **2.3 Screen list:** List every screen or view, how the user reaches it, and its main action.
-- **2.4 State matrix:** Explicitly specify what the user sees when there is no data, while data is loading, and when an action fails.
+1. **Shot Frame Studio Modal (`ShotFrameModal`)**
+   - **Desktop (`> 760px`):** Two-column layout — left/center live checkerboard preview surface with dimension/scale readout (`W × H px @2x`) and action bar (`Copy PNG`, `Save to vault`, `Reset`); right scrollable controls panel.
+   - **Mobile (`<= 760px`):** Stacked layout — compact preview on top (`max-height: 42vh`), touch-friendly controls below, full-width action buttons.
+   - **Clipboard Empty State:** When opened via *Beautify image from clipboard* without an available image, displays an interactive paste/drop zone (`Ctrl/Cmd+V` or file picker input) so the user can still supply an image locally without failing.
+2. **Plugin Settings Tab (`ShotFrameSettingTab`)**
+   - Sections using Obsidian `.setHeading()`: **Output**, **Default frame**, **Watermark**, **Saved presets**.
 
-## 4. Example - delete me
+## 3. Error & Edge States
 
-> **Example - delete me** (fictional app: **Waterlog**)
->
-> - **Information architecture:** Single-level 2-tab layout: `Today` (home) and `History` (7-day view), plus a `Settings` modal/sheet.
-> - **Core user flows:**
->   1. **Log water:** Open `Today` -> tap `+250 ml` preset -> progress ring increments immediately -> streak updates if daily goal is reached.
->   2. **Update daily goal:** Open `Settings` -> enter new ml target -> save -> `Today` ring recalculates percentage.
-> - **Screen list:**
->   - `Today` (`/today`): Quick-add buttons (`+250 ml`, `+500 ml`, `+Custom`), daily progress ring, today's log entries with undo/delete.
->   - `History` (`/history`): 7-day bar summary, current streak count.
->   - `Settings` (`/settings`): Daily goal input, unit display (ml).
-> - **State matrix (`Today`):**
->   - Empty: "No water logged yet today. Tap +250 ml to start."
->   - Loading: Skeleton ring and disabled preset buttons.
->   - Error: Inline banner "Could not save entry. Retry." with retry action.
-
-## 5. Done when
-
-- [ ] Every v1 scope item in `PRD.md` maps to a user flow and screen.
-- [ ] All screens have defined empty, loading, and error states.
-- [ ] Navigation structure is unambiguous.
-- [ ] Header `Status` is set to `Approved` with approver name and date.
+- **Non-image file or unresolved link:** Show a clear sentence-case `Notice` and do not open a broken modal.
+- **4K+ oversized image:** Automatically cap logical canvas dimensions (`2048px` max edge before `outputScale`) so mobile WebViews do not run out of memory.
+- **Clipboard image write blocked (iOS/Android WebView):** Catch error cleanly, show `Notice` instructing user to tap *Save to vault*.
+- **Filename collision:** Increment suffix (`-2`, `-3`, ...) via `resolveUniqueOutputPath` without overwriting existing vault files.

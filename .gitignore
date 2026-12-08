@@ -1,3 +1,9 @@
+# Dependencies & build output
+node_modules/
+main.js
+*.zip
+coverage/
+
 # OS files
 .DS_Store
 Thumbs.db
