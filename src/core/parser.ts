@@ -117,11 +117,11 @@ export function sanitizeFilename(baseName: string): string {
 	return cleaned || "shot-frame";
 }
 
-export function resolveUniqueOutputPath(
+export function resolveUniqueOutputPathWithCheck(
 	outputFolder: string,
 	baseName: string,
 	suffix: string,
-	existingPaths: Set<string>,
+	pathExists: (candidatePath: string) => boolean,
 ): string {
 	const normalizedFolder = outputFolder.trim().replace(/^\/+|\/+$/g, "");
 	const safeBase = sanitizeFilename(baseName);
@@ -129,19 +129,33 @@ export function resolveUniqueOutputPath(
 	const prefix = normalizedFolder ? `${normalizedFolder}/` : "";
 
 	const firstCandidate = `${prefix}${safeBase}${safeSuffix}.png`;
-	if (!existingPaths.has(firstCandidate)) {
+	if (!pathExists(firstCandidate)) {
 		return firstCandidate;
 	}
 
 	let counter = 2;
 	while (counter < 10000) {
 		const candidate = `${prefix}${safeBase}${safeSuffix}-${counter}.png`;
-		if (!existingPaths.has(candidate)) {
+		if (!pathExists(candidate)) {
 			return candidate;
 		}
 		counter += 1;
 	}
 	return `${prefix}${safeBase}${safeSuffix}-${Date.now()}.png`;
+}
+
+export function resolveUniqueOutputPath(
+	outputFolder: string,
+	baseName: string,
+	suffix: string,
+	existingPaths: Set<string>,
+): string {
+	return resolveUniqueOutputPathWithCheck(
+		outputFolder,
+		baseName,
+		suffix,
+		(candidate) => existingPaths.has(candidate),
+	);
 }
 
 export function formatVaultImageLink(

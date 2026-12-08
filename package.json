@@ -1,6 +1,6 @@
 {
   "name": "shot-frame",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Beautify screenshots, vault images, code blocks, and quotes into styled PNG cards locally.",
   "main": "main.js",
   "scripts": {

@@ -4,6 +4,7 @@ import {
 	formatVaultImageLink,
 	parseSelectionSource,
 	resolveUniqueOutputPath,
+	resolveUniqueOutputPathWithCheck,
 	sanitizeFilename,
 	tokenizeCodeLine,
 } from "../src/core/parser";
@@ -74,6 +75,14 @@ describe("parser", () => {
 		expect(
 			resolveUniqueOutputPath("", "fresh", "-framed", existing),
 		).toBe("fresh-framed.png");
+		expect(
+			resolveUniqueOutputPathWithCheck(
+				"_framed",
+				"demo",
+				"-framed",
+				(candidate) => existing.has(candidate),
+			),
+		).toBe("_framed/demo-framed-3.png");
 	});
 
 	it("formats wikilinks and standard markdown image links", () => {

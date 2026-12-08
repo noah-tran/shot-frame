@@ -1,6 +1,6 @@
 import { normalizePath, type App, type TFile } from "obsidian";
 import { canvasToPngBlob } from "../canvas/renderer";
-import { resolveUniqueOutputPath } from "../core/parser";
+import { resolveUniqueOutputPathWithCheck } from "../core/parser";
 import type { ResolvedThemeColors } from "../types";
 
 export const IMAGE_EXTENSIONS = new Set([
@@ -161,15 +161,13 @@ export async function saveCanvasToVault(
 		await ensureFolderExists(app, folder);
 	}
 
-	const existingPaths = new Set(
-		app.vault.getFiles().map((file) => file.path),
-	);
 	const targetPath = normalizePath(
-		resolveUniqueOutputPath(
+		resolveUniqueOutputPathWithCheck(
 			folder,
 			options.baseName,
 			options.suffix,
-			existingPaths,
+			(candidate) =>
+				app.vault.getAbstractFileByPath(normalizePath(candidate)) !== null,
 		),
 	);
 

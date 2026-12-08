@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
+### Changed
+- Adopted Obsidian 1.13.0+ declarative `getSettingDefinitions()` API in `ShotFrameSettingTab` (keeping `< 1.13.0` fallback) and removed deprecated `display()` self-call.
+- Replaced `app.vault.getFiles()` collision scan with targeted `app.vault.getAbstractFileByPath()` lookup to avoid vault enumeration.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added
