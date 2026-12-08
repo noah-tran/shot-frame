@@ -212,7 +212,7 @@ export class ShotFrameSettingTab extends PluginSettingTab {
 				)
 				.addButton((button) => {
 					button.setButtonText("Delete");
-					button.setWarning();
+					button.buttonEl.addClass("mod-warning");
 					button.onClick(async () => {
 						this.plugin.settings.savedPresets =
 							this.plugin.settings.savedPresets.filter(
