@@ -3,7 +3,7 @@ Owner: {{OWNER}}
 Approved by / date: {{APPROVED_BY_DATE}}
 Last updated: {{LAST_UPDATED}}
 
-# Application Flow — {{PROJECT_NAME}}
+# Application Flow — Shot Frame
 
 ## 1. Purpose
 

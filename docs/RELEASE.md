@@ -3,7 +3,7 @@ Owner: {{OWNER}}
 Approved by / date: {{APPROVED_BY_DATE}}
 Last updated: {{LAST_UPDATED}}
 
-# Release Runbook — {{PROJECT_NAME}}
+# Release Runbook — Shot Frame
 
 ## 1. Purpose
 

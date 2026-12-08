@@ -3,7 +3,7 @@ Owner: {{OWNER}}
 Approved by / date: {{APPROVED_BY_DATE}}
 Last updated: {{LAST_UPDATED}}
 
-# Technical Requirements Document (TRD) — {{PROJECT_NAME}}
+# Technical Requirements Document (TRD) — Shot Frame
 
 ## 1. Purpose
 

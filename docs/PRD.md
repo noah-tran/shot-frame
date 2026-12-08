@@ -3,7 +3,7 @@ Owner: {{OWNER}}
 Approved by / date: {{APPROVED_BY_DATE}}
 Last updated: {{LAST_UPDATED}}
 
-# Product Requirements Document (PRD) — {{PROJECT_NAME}}
+# Product Requirements Document (PRD) — Shot Frame
 
 ## 1. Purpose
 

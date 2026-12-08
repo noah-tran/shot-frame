@@ -3,7 +3,7 @@ Owner: {{OWNER}}
 Approved by / date: {{APPROVED_BY_DATE}}
 Last updated: {{LAST_UPDATED}}
 
-# Testing Guide — {{PROJECT_NAME}}
+# Testing Guide — Shot Frame
 
 ## 1. Purpose
 

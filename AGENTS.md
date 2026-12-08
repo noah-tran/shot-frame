@@ -17,8 +17,8 @@ Single source of truth for all coding agents (Claude, Codex, Antigravity, Grok).
 
 Fill these in once [docs/TRD.md](docs/TRD.md) is approved:
 
-- **Project name:** {{PROJECT_NAME}}
-- **Project slug:** {{project-slug}}
+- **Project name:** Shot Frame
+- **Project slug:** shot-frame
 - **Stack:** {{STACK}}
 - **Install command:** `{{INSTALL_CMD}}`
 - **Dev command:** `{{DEV_CMD}}`

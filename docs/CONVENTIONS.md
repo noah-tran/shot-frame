@@ -1,4 +1,4 @@
-# Conventions — {{PROJECT_NAME}}
+# Conventions — Shot Frame
 
 Project-wide naming, commit, versioning, and cross-platform standards.
 
@@ -6,7 +6,7 @@ Project-wide naming, commit, versioning, and cross-platform standards.
 
 | Target | Convention | Example |
 |---|---|---|
-| Repository & project slug | `kebab-case` | `{{project-slug}}` |
+| Repository & project slug | `kebab-case` | `shot-frame` |
 | Docs & generic files | `kebab-case` (or `UPPER-CASE.md` for top-level docs) | `user-profile.md`, `PRD.md` |
 | UI components / classes | `PascalCase` | `ProgressRing` |
 | Variables & functions | `camelCase` (or `snake_case` if stack idiomatic, documented in `TRD.md`) | `dailyGoalMl` |

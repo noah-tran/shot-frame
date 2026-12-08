@@ -1,6 +1,6 @@
-# Start Here — {{PROJECT_NAME}}
+# Start Here — Shot Frame
 
-Welcome to `{{project-slug}}`. This guide explains how to take this project from initial idea to release using a gated, doc-first workflow.
+Welcome to `shot-frame`. This guide explains how to take this project from initial idea to release using a gated, doc-first workflow.
 
 ## How to use this template
 

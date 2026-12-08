@@ -28,9 +28,9 @@ ESC_SLUG="$(escape_sed "$PROJECT_SLUG")"
 replace_in_file() {
   local file="$1"
   if sed --version >/dev/null 2>&1; then
-    sed -i "s|{{PROJECT_NAME}}|${ESC_NAME}|g; s|{{project-slug}}|${ESC_SLUG}|g" "$file"
+    sed -i "s|Shot Frame|${ESC_NAME}|g; s|shot-frame|${ESC_SLUG}|g" "$file"
   else
-    sed -i '' "s|{{PROJECT_NAME}}|${ESC_NAME}|g; s|{{project-slug}}|${ESC_SLUG}|g" "$file"
+    sed -i '' "s|Shot Frame|${ESC_NAME}|g; s|shot-frame|${ESC_SLUG}|g" "$file"
   fi
 }
 
