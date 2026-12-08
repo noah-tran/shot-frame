@@ -1,58 +1,61 @@
 # Shot Frame
 
 > Local-first screenshot, vault-image, code-block, and quote-card beautifier for Obsidian (Desktop & Mobile, MIT).
->
-> **Start here:** Read [BRIEF.md](BRIEF.md) for the full product brief and next steps, then follow [docs/00-START-HERE.md](docs/00-START-HERE.md).
 
-> Built from `prj-template` — a stack-agnostic, gate-driven project template from naming to release, with an optional model routing kit for Claude Code.
+Turn raw screenshots, embedded vault images, code blocks, and quotes into polished PNG cards with gradient or theme-matched backdrops, window chrome, rounded corners, and soft drop shadows—100% offline inside Obsidian.
 
-## Getting started
+## Features
 
-1. **Create your repository** from this template (or clone it).
-2. **Run the init script** to set your project name and slug, replace `Shot Frame` / `shot-frame` placeholders, and reset `CHANGELOG.md`:
-   - macOS / Linux: `./scripts/init.sh`
-   - Windows (PowerShell): `.\scripts\init.ps1`
-3. **Open [docs/00-START-HERE.md](docs/00-START-HERE.md)** to follow the gated lifecycle from PRD to release.
-4. **Agents:** See [AGENTS.md](AGENTS.md) (referenced by [CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md)).
+- **100% local & offline:** Rendered with the browser HTML5 Canvas 2D API. Zero network calls, zero telemetry, zero external assets.
+- **Multiple entry points:**
+  - Right-click any image in the File Explorer or Editor -> **Beautify image**.
+  - Select a fenced code block or quote/text -> **Create styled card from selection**.
+  - Run **Beautify image from clipboard** (with a paste/drop fallback if clipboard read is empty).
+- **Live Studio Modal:**
+  - 10 curated backdrops (linear/mesh gradients, theme solid, transparent) + custom 2-stop gradient & angle picker.
+  - Window chrome options: colored dots, monochrome dots, hairline border, or frameless + optional title bar text.
+  - Padding, border radius, shadow intensity, aspect ratio (`Auto`, `16:9`, `4:3`, `4:5`, `1:1`), and `1x` / `2x` output scale.
+  - Code cards (dark/light theme, line numbers, zero-dependency syntax highlighting) and quote cards (wrapped typography + attribution).
+  - Optional footer watermark and reusable saved presets.
+- **Desktop & Mobile (`isDesktopOnly: false`):** Responsive stacked layout on mobile, with graceful fallback notice if a mobile WebView blocks binary clipboard writes.
 
-## Folder map
+## Commands
 
-```text
-.
-├── AGENTS.md                   # Single source of truth for all coding agents
-├── CLAUDE.md                   # Pointer to AGENTS.md for Claude Code
-├── GEMINI.md                   # Pointer to AGENTS.md for Gemini / Antigravity
-├── README.md                   # Project overview and folder map
-├── CHANGELOG.md                # Release history (Keep a Changelog format)
-├── .claude/
-│   └── agents/                 # Optional Claude Code model routing agents
-│       ├── deep-reasoner.md
-│       ├── fast-worker.md
-│       └── gatekeeper.md
-├── docs/
-│   ├── 00-START-HERE.md        # Lifecycle table, reading order, and routing opt-out
-│   ├── PRD.md                  # Stage 1: Problem, users, v1 scope, non-goals, metrics
-│   ├── APP-FLOW.md             # Stage 2: IA, user flows, screens, empty/loading/error states
-│   ├── TRD.md                  # Stage 3: Stack choice, architecture, data, APIs, security
-│   ├── IMPLEMENTATION-PLAN.md  # Stage 4: Milestones and single-session tasks
-│   ├── TESTING-GUIDE.md        # Stage 5: Test strategy and manual checklist
-│   ├── CONVENTIONS.md          # Naming, commits, SemVer, cross-platform rules
-│   ├── RELEASE.md              # Stage 6: Release, deploy, smoke test, rollback
-│   ├── LESSONS.md              # Stage 7: Try-and-fail log
-│   └── decisions/              # Stage 7: Architecture Decision Records (ADRs)
-│       ├── README.md
-│       └── 0000-template.md
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug.md
-│   │   ├── feature.md
-│   │   └── task.md
-│   └── workflows/
-│       └── ci.yml              # Docs lint/link check + commented stack job placeholders
-├── scripts/
-│   ├── init.sh                 # macOS/Linux project initializer
-│   └── init.ps1                # Windows PowerShell project initializer
-├── .editorconfig
-├── .gitattributes
-└── .gitignore
+All commands have **no default hotkeys**; bind your own in **Settings -> Hotkeys**.
+
+| Command | Description |
+| :--- | :--- |
+| **Beautify image at cursor** | Opens the Studio Modal for the `![[...]]` or `![](...)` image under the editor cursor. |
+| **Create styled card from selection** | Opens the Studio Modal for the selected fenced code block or quote/text. |
+| **Beautify image from clipboard** | Reads an image from the clipboard into the Studio Modal (or opens a paste/drop zone). |
+
+## Settings
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| **Output folder** | `_framed` | Vault folder for saved PNGs (leave empty to save beside the source file). |
+| **Filename suffix** | `-framed` | Appended before `.png` with automatic `-2`, `-3` conflict resolution. |
+| **After saving from an editor** | `Insert link below current line` | Choose `Save file only`, `Insert link below current line`, or `Replace original image embed`. |
+| **Use standard markdown links** | `Off` | Insert `![](path.png)` instead of `![[path.png]]`. |
+| **Default frame & watermark** | `Aurora indigo`, `Color dots`, `2x` | Initial styling applied when opening the Studio Modal. |
+| **Saved presets** | `[]` | Manage custom style presets saved from the Studio Modal. |
+
+## Development
+
+```powershell
+npm.cmd install
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run test
+npm.cmd run build
 ```
+
+To test manually in a vault, copy `main.js`, `manifest.json`, and `styles.css` into `<your-vault>/.obsidian/plugins/shot-frame/` and enable **Shot Frame** in Community Plugins.
+
+## Privacy & Offline Notice
+
+Shot Frame makes **zero network requests** and stores all settings and presets locally in your vault's plugin data.
+
+## License
+
+[MIT](LICENSE)
