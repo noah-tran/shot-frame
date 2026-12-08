@@ -1,0 +1,10 @@
+{
+  "id": "shot-frame",
+  "name": "Shot Frame",
+  "version": "0.1.0",
+  "minAppVersion": "1.6.0",
+  "description": "Beautify screenshots, vault images, code blocks, and quotes into styled PNG cards locally.",
+  "author": "noah-tran",
+  "authorUrl": "https://github.com/noah-tran",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,42 @@
+{
+  "name": "shot-frame",
+  "version": "0.1.0",
+  "description": "Beautify screenshots, vault images, code blocks, and quotes into styled PNG cards locally.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit --skipLibCheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "screenshot",
+    "image",
+    "code-card"
+  ],
+  "author": "noah-tran",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/noah-tran/shot-frame.git"
+  },
+  "homepage": "https://github.com/noah-tran/shot-frame#readme",
+  "bugs": {
+    "url": "https://github.com/noah-tran/shot-frame/issues"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "obsidian": "latest",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^2.1.0"
+  }
+}
