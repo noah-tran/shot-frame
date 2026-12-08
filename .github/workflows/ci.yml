@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  docs-check:
+    name: Docs lint and link check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: |
+            **/*.md
+            !.git/**
+
+      - name: Check internal markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress '**/*.md'
+          fail: true
+
+  # ---------------------------------------------------------------------------
+  # Project-specific jobs: uncomment and adapt once docs/TRD.md is Approved.
+  # ---------------------------------------------------------------------------
+  # lint:
+  #   name: Lint
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Install dependencies
+  #       run: {{INSTALL_CMD}}
+  #     - name: Run linter
+  #       run: {{LINT_CMD}}
+  #
+  # test:
+  #   name: Test
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Install dependencies
+  #       run: {{INSTALL_CMD}}
+  #     - name: Run tests
+  #       run: {{TEST_CMD}}
+  #
+  # build:
+  #   name: Build
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Install dependencies
+  #       run: {{INSTALL_CMD}}
+  #     - name: Run build
+  #       run: {{BUILD_CMD}}
