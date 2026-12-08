@@ -1,0 +1,205 @@
+.sf-studio-modal {
+	width: min(1040px, 94vw);
+	max-width: 1040px;
+}
+
+.sf-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.sf-modal-title {
+	margin: 0;
+	font-size: var(--font-ui-large);
+}
+
+.sf-dimensions-badge {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	padding: 3px 8px;
+}
+
+.sf-workspace {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(270px, 1fr);
+	gap: 16px;
+	align-items: start;
+}
+
+.sf-preview-col {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.sf-preview-stage {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 280px;
+	max-height: 62vh;
+	padding: 16px;
+	overflow: auto;
+	border-radius: var(--radius-m);
+	border: 1px solid var(--background-modifier-border);
+	background-color: var(--background-secondary);
+	background-image:
+		linear-gradient(45deg, rgba(128, 128, 128, 0.08) 25%, transparent 25%),
+		linear-gradient(-45deg, rgba(128, 128, 128, 0.08) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, rgba(128, 128, 128, 0.08) 75%),
+		linear-gradient(-45deg, transparent 75%, rgba(128, 128, 128, 0.08) 75%);
+	background-size: 16px 16px;
+	background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.sf-preview-canvas {
+	max-width: 100%;
+	max-height: calc(62vh - 32px);
+	width: auto;
+	height: auto;
+	display: block;
+}
+
+.sf-action-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.sf-controls-col {
+	max-height: 68vh;
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+.sf-controls-col .setting-item {
+	padding: 10px 0;
+}
+
+.sf-section-label {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
+	margin-bottom: 8px;
+}
+
+.sf-swatch-grid {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.sf-swatch {
+	height: 30px;
+	padding: 0;
+	border-radius: var(--radius-s);
+	border: 2px solid var(--background-modifier-border);
+	cursor: pointer;
+}
+
+.sf-swatch.is-selected {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--background-primary);
+}
+
+.sf-swatch-solid {
+	background: var(--background-primary);
+}
+
+.sf-swatch-transparent {
+	background-color: var(--background-secondary);
+	background-image:
+		linear-gradient(45deg, rgba(128, 128, 128, 0.25) 25%, transparent 25%),
+		linear-gradient(-45deg, rgba(128, 128, 128, 0.25) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, rgba(128, 128, 128, 0.25) 75%),
+		linear-gradient(-45deg, transparent 75%, rgba(128, 128, 128, 0.25) 75%);
+	background-size: 10px 10px;
+	background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+}
+
+.sf-swatch-custom {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: var(--font-semibold);
+	background: var(--background-secondary);
+	color: var(--text-normal);
+}
+
+.sf-custom-gradient-row {
+	display: none;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+	padding: 8px;
+	border-radius: var(--radius-s);
+	background: var(--background-secondary);
+}
+
+.sf-custom-gradient-row.is-active {
+	display: flex;
+}
+
+.sf-custom-gradient-row input[type="range"] {
+	flex: 1;
+}
+
+.sf-paste-zone {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 220px;
+	padding: 24px;
+	border: 2px dashed var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background: var(--background-secondary);
+	text-align: center;
+}
+
+.sf-paste-title {
+	margin: 0;
+	font-weight: var(--font-semibold);
+}
+
+.sf-paste-subtitle {
+	margin: 0 0 8px;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.sf-hidden-input {
+	display: none;
+}
+
+@media (max-width: 760px) {
+	.sf-workspace {
+		grid-template-columns: 1fr;
+	}
+
+	.sf-preview-stage {
+		min-height: 200px;
+		max-height: 40vh;
+	}
+
+	.sf-preview-canvas {
+		max-height: calc(40vh - 24px);
+	}
+
+	.sf-controls-col {
+		max-height: 42vh;
+	}
+
+	.sf-action-bar button {
+		flex: 1 1 auto;
+		min-height: 40px;
+	}
+}
