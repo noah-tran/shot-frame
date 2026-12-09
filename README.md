@@ -25,7 +25,7 @@ An unbranded, local-first Obsidian community plugin for turning screenshots, vau
 
 ## Installation
 
-### Community Plugins (after listing approval)
+### Community Plugins
 1. Open **Settings → Community plugins** in Obsidian.
 2. Search for **Shot Frame**, then click **Install** and **Enable**.
 
